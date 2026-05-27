@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://caapfu05c3i58"]
+
+[ext_resource type="Texture2D" uid="uid://b7g0ql13h5cef" path="res://assets/campo2.png" id="1_70f7c"]
+[ext_resource type="PackedScene" uid="uid://dmatxqvtbq2vf" path="res://cenas/Jogador.tscn" id="2_70f7c"]
+[ext_resource type="PackedScene" uid="uid://ca41cu0i3f6ym" path="res://cenas/Bola.tscn" id="2_q8ihy"]
+
+[node name="Mapa" type="Node2D" unique_id=1649952615]
+
+[node name="Node" type="Node" parent="." unique_id=439280277]
+
+[node name="Campo" type="Sprite2D" parent="." unique_id=781920874]
+texture_filter = 1
+texture_repeat = 1
+scale = Vector2(6, 6)
+texture = ExtResource("1_70f7c")
+
+[node name="Jogador" parent="." unique_id=1858447254 instance=ExtResource("2_70f7c")]
+position = Vector2(-804, 21)
+
+[node name="bola" parent="." unique_id=271762309 instance=ExtResource("2_q8ihy")]
+position = Vector2(-8, -12)

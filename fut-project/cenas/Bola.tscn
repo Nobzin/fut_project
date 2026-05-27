@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ca41cu0i3f6ym"]
+
+[ext_resource type="Texture2D" uid="uid://bb0vgsjejorlx" path="res://assets/bola2-removebg-preview.png" id="1_l2odm"]
+[ext_resource type="Script" uid="uid://bctmki33lni8g" path="res://scripts/bola.gd" id="1_myq1w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mo1gl"]
+radius = 61.294373
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2y83s"]
+radius = 63.03174
+
+[node name="bola" type="CharacterBody2D" unique_id=271762309 groups=["bola"]]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_myq1w")
+
+[node name="SPRITE" type="Sprite2D" parent="." unique_id=1822590637]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_l2odm")
+
+[node name="colisao_bola" type="CollisionShape2D" parent="." unique_id=1697086271]
+shape = SubResource("CircleShape2D_mo1gl")
+disabled = true
+
+[node name="Area_bola" type="Area2D" parent="." unique_id=1039260077]
+
+[node name="Area_de_contato" type="CollisionShape2D" parent="Area_bola" unique_id=2112068006]
+shape = SubResource("CircleShape2D_2y83s")
+
+[connection signal="body_entered" from="Area_bola" to="." method="_on_area_bola_body_entered"]
